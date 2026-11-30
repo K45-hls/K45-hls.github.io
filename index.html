@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Đại Dương Tri Thức — Nền tảng chia sẻ học liệu giáo viên</title>
+<title>Đại Dương Tri Thức — Khám phá &amp; chia sẻ học liệu</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,140 +26,218 @@ body {
     font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
     font-size: 16px;
     line-height: 1.65;
-    color: #0f172a;
-    background: linear-gradient(180deg, #f1f5f9 0%, #f8fafc 45%, #eef2f6 100%);
+    color: #1e1b4b;
+    background: linear-gradient(180deg, #f0f9ff 0%, #fdf4ff 48%, #fff1f2 100%);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4 {
     font-family: 'Be Vietnam Pro', sans-serif;
-    color: #0c2d48;
+    color: #1e1b4b;
     letter-spacing: -0.02em;
 }
 
-.header-bar {
+.topbar {
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(14px);
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #f3e8ff;
 }
 
-.hero-luxury {
-    background: linear-gradient(135deg, #091e3a 0%, #0f3d68 55%, #115e59 100%);
-    border-radius: 24px;
-    box-shadow: 0 24px 50px -12px rgba(9, 30, 58, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+.brand-gradient {
+    background: linear-gradient(90deg, #0284c7 0%, #7c3aed 52%, #db2777 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.card-luxury {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+/* HERO BLING NHẸ NHÀNG, SANG TRỌNG */
+.hero-bling {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0284c7 0%, #6d28d9 52%, #db2777 100%);
+    border-radius: 30px;
+    box-shadow: 0 22px 48px -12px rgba(109, 40, 217, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hero-bling::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.32) 0 2px, transparent 3px),
+        radial-gradient(circle at 76% 18%, rgba(254, 240, 138, 0.45) 0 2.5px, transparent 3.5px),
+        radial-gradient(circle at 86% 68%, rgba(255, 255, 255, 0.35) 0 2px, transparent 3px),
+        radial-gradient(circle at 42% 82%, rgba(251, 207, 232, 0.4) 0 2.5px, transparent 3.5px);
+    pointer-events: none;
+}
+
+/* ÁNH LẤP LÁNH BLING */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.18) rotate(12deg); }
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.sparkle {
+    animation: twinkle 2.8s ease-in-out infinite;
+    display: inline-block;
+}
+
+.sparkle-delay {
+    animation: twinkle 3.2s ease-in-out 1.2s infinite;
+    display: inline-block;
+}
+
+.mascot-float {
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.btn-bling {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 45%, #ec4899 100%);
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 15px;
+    box-shadow: 0 10px 22px rgba(236, 72, 153, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.btn-bling:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(236, 72, 153, 0.36);
+}
+
+.btn-bling::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 45%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: rotate(25deg);
+    transition: left 0.55s ease;
+}
+
+.btn-bling:hover::after {
+    left: 130%;
+}
+
+.ocean-card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1.5px solid #e9d5ff;
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(76, 29, 149, 0.05);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.card-luxury:hover {
-    transform: translateY(-3px);
-    border-color: #99f6e4;
-    box-shadow: 0 14px 28px rgba(12, 45, 72, 0.08);
-}
-
-.btn-navy {
-    background: #0c2d48;
-    color: #ffffff;
-    font-weight: 600;
-    border-radius: 12px;
-    transition: background-color 0.15s ease, transform 0.15s ease;
-}
-
-.btn-navy:hover {
-    background: #144670;
-    transform: translateY(-1px);
+.ocean-card:hover {
+    transform: translateY(-4px);
+    border-color: #f472b6;
+    box-shadow: 0 16px 32px rgba(147, 51, 234, 0.12);
 }
 </style>
 </head>
 <body>
 
 <!-- HEADER -->
-<header class="header-bar sticky top-0 z-30">
+<header class="topbar sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
         <a href="#top" class="flex items-center gap-3.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-900 to-teal-700 text-amber-200 flex items-center justify-center shadow-sm shrink-0">
-                <i class="fa-solid fa-water text-base"></i>
+            <!-- AVATAR CÁ HEO -->
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-pink-500 p-[2px] shadow-md shrink-0">
+                <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center text-2xl">
+                    🐬
+                </div>
             </div>
             <div class="min-w-0">
-                <div class="font-extrabold text-base sm:text-lg text-sky-950 tracking-tight truncate">Đại Dương Tri Thức</div>
-                <div class="text-xs font-medium text-slate-500">Không gian chia sẻ học liệu giáo viên</div>
+                <div class="font-extrabold text-base sm:text-lg brand-gradient tracking-tight truncate">
+                    Đại Dương Tri Thức
+                </div>
+                <div class="text-xs font-medium text-purple-800/75">Khám phá &amp; chia sẻ học liệu</div>
             </div>
         </a>
 
         <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
-            <a href="#top" class="hover:text-sky-900 transition">Tổng quan</a>
-            <a href="#subjects" class="hover:text-sky-900 transition">Môn học</a>
-            <a href="#resources" class="hover:text-sky-900 transition">Tài nguyên</a>
-            <a href="#sharing" class="hover:text-sky-900 transition">Chia sẻ</a>
+            <a href="#top" class="hover:text-pink-600 transition">Trang chủ</a>
+            <a href="#zones" class="hover:text-pink-600 transition">Vùng khám phá</a>
+            <a href="#resources" class="hover:text-pink-600 transition">Học liệu</a>
+            <a href="#teachers" class="hover:text-pink-600 transition">Cộng đồng</a>
         </nav>
 
-        <a href="#resources" class="btn-navy px-4 sm:px-5 py-2.5 text-sm inline-flex items-center gap-2 shrink-0">
-            <span>Kho học liệu</span>
-            <i class="fa-solid fa-arrow-right text-xs text-amber-300"></i>
+        <a href="#resources" class="btn-bling px-4 sm:px-5 py-2.5 text-sm inline-flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-sparkles text-xs"></i>
+            <span>Khám phá ngay</span>
         </a>
     </div>
 
-    <div class="md:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-around text-xs font-semibold text-slate-600 bg-white">
-        <a href="#top" class="py-1">Tổng quan</a>
-        <a href="#subjects" class="py-1">Môn học</a>
-        <a href="#resources" class="py-1">Tài nguyên</a>
-        <a href="#sharing" class="py-1">Chia sẻ</a>
+    <div class="md:hidden border-t border-purple-100 px-4 py-2 flex items-center justify-around text-xs font-semibold text-purple-900 bg-white/95">
+        <a href="#top" class="py-1">Trang chủ</a>
+        <a href="#zones" class="py-1">Vùng khám phá</a>
+        <a href="#resources" class="py-1">Học liệu</a>
+        <a href="#teachers" class="py-1">Cộng đồng</a>
     </div>
 </header>
 
 <!-- MAIN -->
-<main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-16">
+<main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-16">
 
-    <!-- HERO -->
-    <section class="hero-luxury text-white px-6 py-12 sm:px-12 sm:py-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-8 space-y-5">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide text-amber-200">
-                    <span class="w-2 h-2 rounded-full bg-amber-300"></span>
-                    <span>KHO HỌC LIỆU &amp; TRAO ĐỔI CHUYÊN MÔN</span>
+    <!-- HERO CÓ NHÂN VẬT BỌT BIỂN & HIỆU ỨNG BLING -->
+    <section class="hero-bling text-white px-6 py-11 sm:px-12 sm:py-14">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-white/30 text-xs sm:text-sm font-semibold text-amber-200 shadow-sm">
+                    <span class="sparkle">✨</span>
+                    <span>CHÀO MỪNG ĐẾN VỚI ĐẠI DƯƠNG TRI THỨC</span>
                 </div>
 
                 <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.18]">
-                    Kho học liệu số dành cho đội ngũ giáo viên
+                    Mở cửa đại dương, cùng nhau khám phá tri thức
                 </h1>
 
-                <p class="text-slate-200 text-base sm:text-lg font-normal max-w-2xl leading-relaxed">
-                    Lưu trữ, sắp xếp và chia sẻ kế hoạch bài dạy, phiếu học tập, tư liệu thực tế và ý tưởng tổ chức lớp học một cách bài bản, rõ ràng và dễ sử dụng.
+                <p class="text-sky-50 text-base sm:text-lg font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    Nơi thầy cô chia sẻ học liệu hay và các bạn nhỏ cùng Bọt Biển bước vào những hành trình học tập đầy màu sắc, rõ ràng và thú vị.
                 </p>
 
-                <div class="flex flex-wrap gap-3.5 pt-2">
-                    <a href="#resources" class="px-6 py-3.5 rounded-xl bg-white text-sky-950 text-sm sm:text-base font-bold hover:bg-slate-100 transition">
-                        Xem danh mục tài nguyên
+                <div class="flex flex-wrap gap-3.5 justify-center lg:justify-start pt-2">
+                    <a href="#zones" class="btn-bling px-6 py-3.5 text-sm sm:text-base inline-flex items-center gap-2">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Bắt đầu hành trình</span>
                     </a>
-                    <a href="#subjects" class="px-6 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white text-sm sm:text-base font-semibold hover:bg-white/15 transition">
-                        Khám phá theo môn học
+                    <a href="#teachers" class="px-6 py-3.5 rounded-2xl bg-white/15 border border-white/30 text-white text-sm sm:text-base font-semibold hover:bg-white/25 transition">
+                        Góc thầy cô chia sẻ
                     </a>
                 </div>
             </div>
 
-            <div class="lg:col-span-4">
-                <div class="bg-white/8 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-4">
-                    <div class="text-xs font-bold uppercase tracking-widest text-amber-200">Chuẩn trình bày</div>
-                    <div class="space-y-3.5 text-sm text-slate-100">
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-layer-group text-teal-300 mt-1"></i>
-                            <span>Phân loại mạch lạc theo môn học và nhóm tài nguyên giảng dạy.</span>
+            <!-- NHÂN VẬT ĐỒNG HÀNH BỌT BIỂN -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-sm bg-white/14 backdrop-blur-md border border-white/30 rounded-3xl p-6 text-center shadow-xl">
+                    <span class="sparkle absolute top-4 left-5 text-xl">✨</span>
+                    <span class="sparkle-delay absolute top-6 right-6 text-lg">🫧</span>
+                    <span class="sparkle absolute bottom-20 left-6 text-lg">⭐</span>
+                    <span class="sparkle-delay absolute bottom-20 right-5 text-xl">✨</span>
+
+                    <div class="relative inline-flex items-center justify-center my-2 mascot-float">
+                        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-sky-200/40 via-pink-200/35 to-amber-200/40 border-2 border-white/50 flex items-center justify-center text-7xl shadow-inner">
+                            🐬
                         </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-font text-teal-300 mt-1"></i>
-                            <span>Chữ tiếng Việt sắc nét, khoảng cách hợp lý, dễ đọc trên mọi màn hình.</span>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i class="fa-solid fa-handshake text-teal-300 mt-1"></i>
-                            <span>Hướng tới sự thuận tiện khi trao đổi và cập nhật giữa đồng nghiệp.</span>
+                        <span class="absolute -top-2 -right-3 text-3xl">🪼</span>
+                        <span class="absolute bottom-0 -left-4 text-2xl">🐢</span>
+                        <span class="absolute -bottom-1 -right-3 text-2xl">🐚</span>
+                    </div>
+
+                    <div class="mt-4 bg-white/95 text-indigo-950 rounded-2xl px-4 py-3 shadow-md border border-pink-100">
+                        <div class="font-bold text-base">Xin chào! Mình là Bọt Biển 🐬</div>
+                        <div class="text-xs font-medium text-pink-600 mt-0.5">
+                            Người bạn đồng hành cùng thầy cô và các bạn nhỏ ✨
                         </div>
                     </div>
                 </div>
@@ -167,116 +245,127 @@ h1, h2, h3, h4 {
         </div>
     </section>
 
-    <!-- SUBJECTS -->
-    <section id="subjects" class="space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4">
+    <!-- ZONES -->
+    <section id="zones" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-                <div class="text-xs font-bold uppercase tracking-widest text-teal-700">Phân khu chuyên môn</div>
-                <h2 class="text-2xl sm:text-3xl font-bold mt-1">Danh mục theo môn học</h2>
+                <span class="text-xs font-bold uppercase tracking-widest text-pink-600">✨ Bản đồ khám phá</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">Các vùng biển môn học</h2>
             </div>
             <p class="text-sm text-slate-600 max-w-md">
-                Tổ chức tư liệu theo từng môn học giúp giáo viên định vị nhanh nội dung cần tham khảo.
+                Mỗi vùng biển là một ngăn học liệu gọn gàng theo từng môn học của bậc Tiểu học.
             </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div class="card-luxury p-5 space-y-2.5">
-                <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 text-sky-900 flex items-center justify-center">
-                    <i class="fa-solid fa-calculator"></i>
+            <div class="ocean-card p-5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-xl">🧮</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">Toán</span>
                 </div>
-                <h3 class="text-base font-bold">Toán học</h3>
-                <p class="text-sm text-slate-600">Phiếu luyện tập, bài toán gắn thực tiễn và tư liệu trực quan.</p>
+                <h3 class="text-lg font-bold">Đảo Toán Học</h3>
+                <p class="text-sm text-slate-600">Phiếu luyện tập, giải mã con số và bài toán gắn thực tế.</p>
             </div>
 
-            <div class="card-luxury p-5 space-y-2.5">
-                <div class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 text-teal-800 flex items-center justify-center">
-                    <i class="fa-solid fa-book-open"></i>
+            <div class="ocean-card p-5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="w-11 h-11 rounded-2xl bg-pink-100 text-pink-700 flex items-center justify-center text-xl">📚</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-pink-50 text-pink-700">Tiếng Việt</span>
                 </div>
-                <h3 class="text-base font-bold">Tiếng Việt</h3>
-                <p class="text-sm text-slate-600">Ngữ liệu đọc hiểu, luyện từ và câu, gợi ý tổ chức tiết học.</p>
+                <h3 class="text-lg font-bold">Vịnh Ngôn Ngữ</h3>
+                <p class="text-sm text-slate-600">Đọc hiểu hay, mở rộng vốn từ và góc viết sáng tạo.</p>
             </div>
 
-            <div class="card-luxury p-5 space-y-2.5">
-                <div class="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-100 text-cyan-800 flex items-center justify-center">
-                    <i class="fa-solid fa-microscope"></i>
+            <div class="ocean-card p-5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">🪸</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Khoa học</span>
                 </div>
-                <h3 class="text-base font-bold">Khoa học</h3>
-                <p class="text-sm text-slate-600">Phiếu quan sát, thí nghiệm thực hành và tư liệu tự nhiên.</p>
+                <h3 class="text-lg font-bold">Rạn San Hô</h3>
+                <p class="text-sm text-slate-600">Phiếu quan sát thiên nhiên, thí nghiệm nhỏ và môi trường.</p>
             </div>
 
-            <div class="card-luxury p-5 space-y-2.5">
-                <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-900 flex items-center justify-center">
-                    <i class="fa-solid fa-compass"></i>
+            <div class="ocean-card p-5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">🗺️</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Sử &amp; Địa</span>
                 </div>
-                <h3 class="text-base font-bold">Lịch sử &amp; Địa lí</h3>
-                <p class="text-sm text-slate-600">Tư liệu địa phương, bản đồ và hoạt động trải nghiệm thực tế.</p>
+                <h3 class="text-lg font-bold">Biển Khám Phá</h3>
+                <p class="text-sm text-slate-600">Hành trình quê hương, bản đồ và tư liệu địa phương.</p>
             </div>
 
-            <div class="card-luxury p-5 space-y-2.5">
-                <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 flex items-center justify-center">
-                    <i class="fa-solid fa-globe"></i>
+            <div class="ocean-card p-5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="w-11 h-11 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-xl">🌟</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-50 text-violet-700">Tiếng Anh</span>
                 </div>
-                <h3 class="text-base font-bold">Tiếng Anh</h3>
-                <p class="text-sm text-slate-600">Từ vựng theo chủ đề, mẫu câu và hoạt động thực hành lớp học.</p>
+                <h3 class="text-lg font-bold">Đảo Kết Nối</h3>
+                <p class="text-sm text-slate-600">Từ vựng sinh động, mẫu câu quen thuộc và hoạt động nhóm.</p>
             </div>
         </div>
     </section>
 
     <!-- RESOURCES -->
     <section id="resources" class="space-y-6">
-        <div class="border-b border-slate-200 pb-4">
-            <div class="text-xs font-bold uppercase tracking-widest text-teal-700">Cấu trúc kho lưu trữ</div>
+        <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-purple-700">💎 Kho báu học liệu</span>
             <h2 class="text-2xl sm:text-3xl font-bold mt-1">Các nhóm tài nguyên chính</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="card-luxury p-6 sm:p-7 space-y-3">
-                <div class="text-xs font-bold uppercase tracking-wider text-teal-700">Nhóm 01</div>
+            <div class="ocean-card p-6 sm:p-7 space-y-3 border-t-4 border-t-sky-500">
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-700">Nhóm 01</div>
                 <h3 class="text-xl font-bold">Kế hoạch bài dạy &amp; Hoạt động</h3>
                 <p class="text-sm sm:text-[15px] text-slate-600">
-                    Kịch bản tổ chức tiết học, hoạt động khởi động, thảo luận nhóm và sinh hoạt lớp gắn chủ đề.
+                    Kịch bản tiết học sinh động, hoạt động khởi động và sinh hoạt lớp gắn với chủ đề.
                 </p>
             </div>
 
-            <div class="card-luxury p-6 sm:p-7 space-y-3">
-                <div class="text-xs font-bold uppercase tracking-wider text-teal-700">Nhóm 02</div>
-                <h3 class="text-xl font-bold">Phiếu học tập &amp; Đánh giá</h3>
+            <div class="ocean-card p-6 sm:p-7 space-y-3 border-t-4 border-t-pink-500">
+                <div class="text-xs font-bold uppercase tracking-wider text-pink-700">Nhóm 02</div>
+                <h3 class="text-xl font-bold">Phiếu khám phá &amp; Đánh giá</h3>
                 <p class="text-sm sm:text-[15px] text-slate-600">
-                    Mẫu phiếu giao nhiệm vụ, phiếu quan sát thực địa, bảng tiêu chí và tài liệu củng cố kiến thức.
+                    Mẫu phiếu học tập, phiếu quan sát thực địa, bảng tiêu chí và bài ôn tập trực quan.
                 </p>
             </div>
 
-            <div class="card-luxury p-6 sm:p-7 space-y-3">
-                <div class="text-xs font-bold uppercase tracking-wider text-teal-700">Nhóm 03</div>
-                <h3 class="text-xl font-bold">Tư liệu minh họa &amp; Công cụ</h3>
+            <div class="ocean-card p-6 sm:p-7 space-y-3 border-t-4 border-t-amber-400">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700">Nhóm 03</div>
+                <h3 class="text-xl font-bold">Tư liệu minh họa &amp; Chia sẻ</h3>
                 <p class="text-sm sm:text-[15px] text-slate-600">
-                    Hình ảnh trực quan, số liệu thực tế địa phương và các công cụ hỗ trợ giảng dạy hằng ngày.
+                    Hình ảnh đẹp, số liệu địa phương và tài nguyên để thầy cô dễ dàng trao đổi cùng đồng nghiệp.
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- SHARING -->
-    <section id="sharing" class="card-luxury p-7 sm:p-10 bg-white">
-        <div class="max-w-3xl space-y-3">
-            <div class="text-xs font-bold uppercase tracking-widest text-teal-700">Tinh thần chia sẻ</div>
-            <h2 class="text-2xl sm:text-3xl font-bold">Xây dựng kho tư liệu chung tin cậy</h2>
-            <p class="text-[15px] sm:text-base text-slate-600 leading-relaxed">
-                Mỗi tài liệu được chia sẻ là một đóng góp thiết thực giúp đồng nghiệp tiết kiệm thời gian chuẩn bị và linh hoạt điều chỉnh cho phù hợp với từng lớp học.
-            </p>
+    <!-- TEACHERS -->
+    <section id="teachers" class="ocean-card p-7 sm:p-10 bg-gradient-to-r from-sky-50/80 via-white to-pink-50/80">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="max-w-2xl space-y-2.5">
+                <span class="text-xs font-bold uppercase tracking-widest text-pink-600">🤝 Cộng đồng giáo viên</span>
+                <h2 class="text-2xl sm:text-3xl font-bold">Cùng nhau làm giàu Đại Dương Tri Thức</h2>
+                <p class="text-[15px] sm:text-base text-slate-600 leading-relaxed">
+                    Giao diện ngoài đã sẵn sàng với avatar cá heo, nhân vật Bọt Biển và sắc màu lấp lánh vừa đủ. Bước tiếp theo mình có thể thêm danh sách học liệu mẫu, bộ lọc hoặc chức năng đăng tài nguyên nhé.
+                </p>
+            </div>
+            <div class="text-5xl shrink-0">🐬✨</div>
         </div>
     </section>
 
 </main>
 
 <!-- FOOTER -->
-<footer class="bg-sky-950 text-slate-300 px-4 sm:px-6 py-10 mt-14">
+<footer class="bg-indigo-950 text-indigo-100 px-4 sm:px-6 py-9 mt-12">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-            <div class="text-white font-bold text-base">Đại Dương Tri Thức</div>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Nền tảng chia sẻ học liệu và tư liệu giảng dạy dành cho giáo viên.</p>
+        <div class="flex items-center gap-3">
+            <span class="text-2xl">🐬</span>
+            <div>
+                <div class="text-white font-bold text-base">Đại Dương Tri Thức</div>
+                <p class="text-xs sm:text-sm text-indigo-200/80">Khám phá đại dương – Chia sẻ tri thức.</p>
+            </div>
         </div>
-        <div class="text-xs text-slate-400">© 2026 Đại Dương Tri Thức</div>
+        <div class="text-xs text-indigo-300/80">© 2026 Đại Dương Tri Thức</div>
     </div>
 </footer>
 
