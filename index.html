@@ -455,7 +455,6 @@ h1, h2, h3, h4 {
                     <div id="q-progress" class="h-full bg-gradient-to-r from-sky-500 via-purple-500 to-pink-500 transition-all duration-300" style="width: 10%"></div>
                 </div>
 
-                <!-- Nội dung câu hỏi -->
                 <div class="bg-white rounded-2xl p-5 sm:p-7 border border-purple-100 shadow-sm space-y-2">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-xs font-bold uppercase tracking-wider text-purple-600">
@@ -471,10 +470,8 @@ h1, h2, h3, h4 {
                     <p id="q-instruction" class="text-xs sm:text-sm text-slate-500 font-medium"></p>
                 </div>
 
-                <!-- Vùng tương tác theo từng dạng câu hỏi -->
                 <div id="q-interactive-area"></div>
 
-                <!-- Giải thích & nút tiếp theo -->
                 <div id="q-feedback" class="hidden rounded-2xl p-4 sm:p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="space-y-1">
                         <div id="feedback-title" class="font-extrabold text-base"></div>
@@ -525,7 +522,6 @@ h1, h2, h3, h4 {
                     </div>
                 </div>
 
-                <!-- BẢNG RÀ SOÁT ĐÁP ÁN CHI TIẾT -->
                 <div class="space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-100 pb-3">
                         <div>
@@ -562,7 +558,7 @@ h1, h2, h3, h4 {
                 <h2 class="text-2xl sm:text-3xl font-bold mt-1">Quản lý &amp; Nhập câu hỏi đa dạng</h2>
             </div>
             <p class="text-sm text-slate-600 max-w-md">
-                Hỗ trợ tạo cả 3 dạng: Trắc nghiệm 4 lựa chọn, Khoanh Đúng/Sai 4 ý và Đánh dấu ✕ vào đáp án đúng.
+                Nhập từng câu hoặc dán nhanh hàng loạt nhiều câu hỏi cho <strong>Khoa học</strong> và <strong>Lịch sử &amp; Địa lí</strong>.
             </p>
         </div>
 
@@ -587,10 +583,67 @@ h1, h2, h3, h4 {
                 </div>
             </div>
 
+            <!-- KHỐI NHẬP / DÁN NHANH CÂU HỎI HÀNG LOẠT -->
+            <div class="bg-gradient-to-br from-sky-50/80 via-white to-pink-50/70 border-2 border-purple-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-indigo-950">
+                            ⚡ Dán nhanh câu hỏi hàng loạt vào môn <span id="bulk-topic-label" class="text-emerald-700">Khoa học</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            Mỗi câu cách nhau 1 dòng trống. Hỗ trợ cả 3 dạng: Trắc nghiệm A/B/C/D, Khoanh 4 ý Đúng/Sai và Đánh dấu ✕.
+                        </p>
+                    </div>
+                    <button type="button" onclick="fillBulkSample()" class="px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 text-xs font-bold cursor-pointer transition">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Chèn mẫu 3 dạng
+                    </button>
+                </div>
+
+                <textarea id="bulk-input-area" rows="8" placeholder="Dán danh sách câu hỏi tại đây (mỗi câu cách nhau 1 dòng trống)...
+
+Ví dụ 1 - Trắc nghiệm 4 đáp án:
+Vật nào sau đây tự phát sáng?
+A. Mặt Trăng
+B. Mặt Trời
+C. Gương phẳng
+D. Quyển sách
+Đáp án: B
+Giải thích: Mặt Trời là nguồn sáng tự nhiên tự phát sáng.
+
+Ví dụ 2 - Khoanh 4 ý Đúng / Sai:
+Nhận định nào Đúng hoặc Sai về không khí?
+a) Không khí cần cho sự hô hấp | Đúng
+b) Không khí có màu xanh đậm | Sai
+c) Không khí bao quanh Trái Đất | Đúng
+d) Không khí không có mùi vị | Đúng
+
+Ví dụ 3 - Đánh dấu X vào đáp án đúng:
+Đánh dấu X vào những nguồn nước tự nhiên:
+1. Ao, hồ, sông, suối
+2. Nước máy đóng chai
+3. Biển và đại dương
+4. Nước ngọt có ga
+Dấu X: 1, 3" class="w-full rounded-2xl border border-purple-200 bg-white px-4 py-3 text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-pink-500"></textarea>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div id="bulk-status-msg" class="text-xs sm:text-sm font-semibold text-slate-600"></div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="clearBulkArea()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+                            Xóa khung dán
+                        </button>
+                        <button type="button" onclick="importBulkQuestions()" class="btn-bling px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2">
+                            <i class="fa-solid fa-file-import"></i>
+                            <span>Kiểm tra &amp; Nạp hàng loạt</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form nhập / sửa từng câu hỏi -->
             <form id="question-form" onsubmit="saveTeacherQuestion(event)" class="bg-purple-50/60 border border-purple-100 rounded-2xl p-5 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h3 id="form-heading" class="text-base sm:text-lg font-extrabold text-indigo-950">
-                        ➕ Thêm câu hỏi mới vào môn <span id="form-topic-label" class="text-emerald-700">Khoa học</span>
+                        ➕ Thêm từng câu hỏi vào môn <span id="form-topic-label" class="text-emerald-700">Khoa học</span>
                     </h3>
                     <button type="button" id="cancel-edit-btn" onclick="cancelEditQuestion()" class="hidden text-xs font-bold text-rose-600 hover:underline cursor-pointer">
                         Hủy chỉnh sửa
@@ -614,7 +667,6 @@ h1, h2, h3, h4 {
                     </div>
                 </div>
 
-                <!-- KHỐI NHẬP CHO DẠNG 1 (MCQ) & DẠNG 3 (MARK X) -->
                 <div id="box-options-4" class="space-y-3.5">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                         <div>
@@ -635,7 +687,6 @@ h1, h2, h3, h4 {
                         </div>
                     </div>
 
-                    <!-- Chọn 1 đáp án đúng (dùng cho dạng MCQ) -->
                     <div id="mcq-single-answer-wrap">
                         <label for="input-correct-single" class="block text-xs font-bold text-slate-700 mb-1">Đáp án đúng *</label>
                         <select id="input-correct-single" class="w-full sm:w-64 rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm font-bold text-emerald-800 focus:outline-none focus:border-pink-500">
@@ -646,7 +697,6 @@ h1, h2, h3, h4 {
                         </select>
                     </div>
 
-                    <!-- Đánh dấu X vào những đáp án đúng (dùng cho dạng MARK_X) -->
                     <div id="markx-multi-answer-wrap" class="hidden bg-white rounded-xl p-3.5 border border-pink-200">
                         <div class="text-xs font-bold text-pink-700 mb-2">Chọn những phương án đúng để đánh dấu ✕ (có thể chọn 1 hoặc nhiều phương án):</div>
                         <div class="flex flex-wrap gap-4 text-sm font-semibold">
@@ -666,7 +716,6 @@ h1, h2, h3, h4 {
                     </div>
                 </div>
 
-                <!-- KHỐI NHẬP CHO DẠNG 2: 4 Ý ĐÚNG / SAI -->
                 <div id="box-tf4" class="hidden space-y-3 bg-white rounded-2xl p-4 border border-purple-200">
                     <div class="text-xs font-bold uppercase tracking-wider text-purple-700">Nhập 4 nhận định &amp; chọn Đúng / Sai cho từng ý:</div>
                     <div class="space-y-2.5">
@@ -840,12 +889,6 @@ h1, h2, h3, h4 {
 const STORAGE_KEY_QUESTIONS = "ddtt_quiz_bank_v2";
 const STORAGE_KEY_STUDENT = "ddtt_last_student_name";
 
-/*
-   3 DẠNG CÂU HỎI:
-   1. type: "mcq" -> Trắc nghiệm 4 đáp án (options: [4], answer: index 0..3)
-   2. type: "true_false_4" -> Khoanh 4 đáp án/ý Đúng - Sai (statements: [{ text, isTrue }, ... x4])
-   3. type: "mark_x" -> Đánh dấu X vào đáp án đúng (options: [4], correctIndices: [indices])
-*/
 const DEFAULT_QUIZ_DATA = {
     history: {
         title: "Biển Khám Phá (Lịch sử & Địa lí)",
@@ -877,31 +920,6 @@ const DEFAULT_QUIZ_DATA = {
                 options: ["Vịnh Hạ Long", "Cố đô Huế", "Vịnh Cam Ranh", "Đồng bằng sông Cửu Long"],
                 correctIndices: [1, 2],
                 explain: "Cố đô Huế và Vịnh Cam Ranh thuộc miền Trung / duyên hải Nam Trung Bộ."
-            },
-            {
-                type: "mcq",
-                q: "Kinh đô đầu tiên của nước Văn Lang thời các vua Hùng đặt ở đâu?",
-                options: ["Cổ Loa (Hà Nội)", "Hoa Lư (Ninh Bình)", "Phong Châu (Phú Thọ)", "Phú Xuân (Huế)"],
-                answer: 2,
-                explain: "Kinh đô của nước Văn Lang đặt tại Phong Châu (Phú Thọ)."
-            },
-            {
-                type: "true_false_4",
-                q: "Khoanh Đúng hoặc Sai cho 4 nhận định sau:",
-                statements: [
-                    { text: "Đồng bằng Nam Bộ có diện tích lớn nhất Việt Nam.", isTrue: true },
-                    { text: "Sông Hương chảy qua thành phố Đà Nẵng.", isTrue: false },
-                    { text: "Trên bản đồ quy ước thông thường, phía trên là hướng Bắc.", isTrue: true },
-                    { text: "Vịnh Hạ Long được UNESCO công nhận là Di sản Thiên nhiên Thế giới.", isTrue: true }
-                ],
-                explain: "Sông Hương chảy qua thành phố Huế (nhận định 2 là Sai)."
-            },
-            {
-                type: "mark_x",
-                q: "Đánh dấu ✕ vào những triều đại phong kiến lớn trong lịch sử Việt Nam:",
-                options: ["Triều Lý", "Triều Trần", "Triều Minh", "Triều Thanh"],
-                correctIndices: [0, 1],
-                explain: "Nhà Lý và nhà Trần là các triều đại phong kiến Việt Nam."
             }
         ]
     },
@@ -935,31 +953,6 @@ const DEFAULT_QUIZ_DATA = {
                 options: ["Thịt cá", "Trứng và đậu phụ", "Nước lọc", "Muối ăn"],
                 correctIndices: [0, 1],
                 explain: "Thịt, cá, trứng, đậu phụ là nguồn cung cấp chất đạm dồi dào cho cơ thể."
-            },
-            {
-                type: "mcq",
-                q: "Âm thanh được tạo ra khi nào?",
-                options: ["Khi vật đứng yên hoàn toàn", "Khi vật rung động", "Khi vật được chiếu sáng", "Khi vật bị làm lạnh"],
-                answer: 1,
-                explain: "Âm thanh phát ra khi các vật rung động."
-            },
-            {
-                type: "true_false_4",
-                q: "Khoanh Đúng hoặc Sai cho 4 nhận định sau về bảo vệ môi trường:",
-                statements: [
-                    { text: "Tắt đèn và quạt khi ra khỏi phòng giúp tiết kiệm điện.", isTrue: true },
-                    { text: "Vứt rác thải nhựa bừa bãi xuống biển giúp san hô phát triển.", isTrue: false },
-                    { text: "Trồng nhiều cây xanh giúp làm sạch không khí.", isTrue: true },
-                    { text: "Mặt Trời là nguồn năng lượng tự nhiên quan trọng trên Trái Đất.", isTrue: true }
-                ],
-                explain: "Rác thải nhựa gây hại cho sinh vật biển và rạn san hô (nhận định 2 là Sai)."
-            },
-            {
-                type: "mark_x",
-                q: "Đánh dấu ✕ vào những vật liệu cách nhiệt (dẫn nhiệt kém):",
-                options: ["Gỗ khô", "Xốp / vải len", "Đồng", "Nhôm"],
-                correctIndices: [0, 1],
-                explain: "Gỗ khô, xốp, vải len dẫn nhiệt kém nên thường dùng làm vật liệu cách nhiệt."
             }
         ]
     }
@@ -980,7 +973,6 @@ let audioCtx = null;
 let attemptHistory = [];
 let managerTopic = "science";
 
-// Biến tạm cho câu hỏi hiện tại khi làm dạng 4 Đúng/Sai hoặc Đánh dấu X
 let currentTFAnswers = [null, null, null, null];
 let currentXMarks = [false, false, false, false];
 let questionAnswered = false;
@@ -1057,7 +1049,6 @@ function shuffleArray(arr) {
     return copy;
 }
 
-// Tráo câu hỏi VÀ tráo đáp án / ý bên trong từng câu hỏi
 function prepareShuffledQuestion(rawQ) {
     const type = rawQ.type || "mcq";
 
@@ -1325,7 +1316,6 @@ function updateTimerUI() {
     }
 }
 
-// DẠNG 1: MCQ
 function submitMCQ(chosenIndex) {
     if (questionAnswered) return;
     questionAnswered = true;
@@ -1354,7 +1344,6 @@ function submitMCQ(chosenIndex) {
     awardPointsAndFeedback(isCorrect, qObj.explain);
 }
 
-// DẠNG 2: 4 Ý ĐÚNG / SAI
 function pickTF(idx, val) {
     if (questionAnswered) return;
     currentTFAnswers[idx] = val;
@@ -1416,7 +1405,6 @@ function submitTF4(isTimeOut) {
     awardPointsAndFeedback(allRight, qObj.explain);
 }
 
-// DẠNG 3: ĐÁNH DẤU X VÀO ĐÁP ÁN ĐÚNG
 function toggleXMark(idx) {
     if (questionAnswered) return;
     currentXMarks[idx] = !currentXMarks[idx];
@@ -1694,7 +1682,147 @@ function backToMenu() {
 }
 
 /* =========================================================
-   PHẦN QUẢN LÝ & NHẬP CÂU HỎI ĐA DẠNG CHO GIÁO VIÊN
+   DÁN NHANH CÂU HỎI HÀNG LOẠT
+========================================================= */
+function fillBulkSample() {
+    const sample =
+`Nhiệt kế y tế dùng để đo gì?
+A. Đo lượng mưa
+B. Đo nhiệt độ cơ thể người
+C. Đo chiều dài bàn học
+D. Đo sức gió
+Đáp án: B
+Giải thích: Nhiệt kế y tế đo nhiệt độ cơ thể người.
+
+Khoanh Đúng hoặc Sai cho 4 nhận định về thực vật:
+a) Rễ cây giúp hút nước và muối khoáng | Đúng
+b) Lá cây có màu xanh nhờ chất diệp lục | Đúng
+c) Mọi loại cây đều sống dưới nước | Sai
+d) Cây xanh tạo ra khí ô-xi khi quang hợp | Đúng
+Giải thích: Nhiều loại cây sống trên cạn chứ không chỉ sống dưới nước.
+
+Đánh dấu X vào những biện pháp giữ gìn vệ sinh môi trường:
+1. Bỏ rác đúng nơi quy định
+2. Đổ dầu ăn thừa xuống cống rãnh
+3. Trồng và chăm sóc cây xanh
+4. Xả rác nhựa ra bãi biển
+Dấu X: 1, 3
+Giải thích: Bỏ rác đúng nơi quy định và trồng cây xanh giúp bảo vệ môi trường.`;
+
+    document.getElementById("bulk-input-area").value = sample;
+    document.getElementById("bulk-status-msg").textContent = "Đã chèn mẫu 3 dạng. Thầy cô có thể sửa hoặc bấm 'Kiểm tra & Nạp hàng loạt'.";
+    document.getElementById("bulk-status-msg").className = "text-xs sm:text-sm font-semibold text-purple-700";
+}
+
+function clearBulkArea() {
+    document.getElementById("bulk-input-area").value = "";
+    document.getElementById("bulk-status-msg").textContent = "";
+}
+
+function parseSingleBulkBlock(blockText) {
+    const lines = blockText
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+    if (lines.length < 3) return null;
+
+    const qText = lines[0];
+    let explain = "";
+    const bodyLines = [];
+
+    for (let i = 1; i < lines.length; i++) {
+        const line = lines[i];
+        if (/^giải thích\s*:/i.test(line)) {
+            explain = line.replace(/^giải thích\s*:/i, "").trim();
+        } else {
+            bodyLines.push(line);
+        }
+    }
+
+    // Kiểm tra dạng 4 ý Đúng/Sai: dòng có dạng "a) ... | Đúng" hoặc "... - Sai"
+    const tfLines = bodyLines.filter(l => !/^đáp án\s*:/i.test(l) && !/^dấu\s*x\s*:/i.test(l));
+    const hasTFMarker = tfLines.some(l => /\|\s*(đúng|sai)\s*$/i.test(l) || /\s[-–]\s*(đúng|sai)\s*$/i.test(l));
+
+    if (hasTFMarker && tfLines.length >= 4) {
+        const statements = tfLines.slice(0, 4).map(l => {
+            const match = l.match(/^(.*?)(?:\s*\|\s*|\s+[-–]\s+)(đúng|sai)\s*$/i);
+            const rawStmt = (match ? match[1] : l).replace(/^[a-d1-4][).:\s]+/i, "").trim();
+            const isTrue = match ? match[2].toLowerCase() === "đúng" : true;
+            return { text: rawStmt, isTrue };
+        });
+        if (statements.every(s => s.text.length > 0)) {
+            return { type: "true_false_4", q: qText, statements, explain };
+        }
+    }
+
+    // Kiểm tra dạng Đánh dấu X: có dòng "Dấu X: ..."
+    const markXLine = bodyLines.find(l => /^dấu\s*x\s*:/i.test(l));
+    const optionLines = bodyLines.filter(l => !/^đáp án\s*:/i.test(l) && !/^dấu\s*x\s*:/i.test(l));
+
+    if (optionLines.length < 4) return null;
+    const options = optionLines.slice(0, 4).map(l => l.replace(/^([A-D]|[1-4])[).:\s]+/i, "").trim());
+    if (options.some(o => !o)) return null;
+
+    if (markXLine) {
+        const rawKeys = markXLine.replace(/^dấu\s*x\s*:/i, "").trim();
+        const tokens = rawKeys.split(/[,;\s]+/).map(t => t.trim().toUpperCase()).filter(Boolean);
+        const letterMap = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+        const indices = [...new Set(tokens.map(t => letterMap[t]).filter(v => v !== undefined))];
+        if (indices.length > 0) {
+            return { type: "mark_x", q: qText, options, correctIndices: indices, explain };
+        }
+    }
+
+    // Mặc định dạng Trắc nghiệm 4 đáp án (MCQ)
+    const ansLine = bodyLines.find(l => /^đáp án\s*:/i.test(l));
+    let answerIdx = 0;
+    if (ansLine) {
+        const rawAns = ansLine.replace(/^đáp án\s*:/i, "").trim().toUpperCase();
+        const map = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+        if (map[rawAns] !== undefined) answerIdx = map[rawAns];
+    }
+
+    return { type: "mcq", q: qText, options, answer: answerIdx, explain };
+}
+
+function importBulkQuestions() {
+    const raw = document.getElementById("bulk-input-area").value.trim();
+    const statusEl = document.getElementById("bulk-status-msg");
+
+    if (!raw) {
+        statusEl.textContent = "Vui lòng dán ít nhất 1 câu hỏi vào ô bên trên trước nhé.";
+        statusEl.className = "text-xs sm:text-sm font-semibold text-rose-600";
+        return;
+    }
+
+    const blocks = raw.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+    const parsedList = [];
+    let skipped = 0;
+
+    blocks.forEach(block => {
+        const item = parseSingleBulkBlock(block);
+        if (item) parsedList.push(item);
+        else skipped++;
+    });
+
+    if (parsedList.length === 0) {
+        statusEl.textContent = "Chưa nhận diện được câu hỏi hợp lệ. Hãy kiểm tra lại định dạng hoặc bấm 'Chèn mẫu 3 dạng'.";
+        statusEl.className = "text-xs sm:text-sm font-semibold text-rose-600";
+        return;
+    }
+
+    quizBank[managerTopic].questions.unshift(...parsedList);
+    saveQuizBank();
+    renderManagerList();
+
+    const topicName = quizBank[managerTopic].shortTitle;
+    statusEl.textContent = `✅ Đã nạp thành công ${parsedList.length} câu hỏi vào môn ${topicName}${skipped > 0 ? ` (bỏ qua ${skipped} khối chưa đủ dòng)` : ""}.`;
+    statusEl.className = "text-xs sm:text-sm font-bold text-emerald-700";
+}
+
+/* =========================================================
+   QUẢN LÝ & NHẬP TỪNG CÂU HỎI
 ========================================================= */
 function handleFormTypeChange() {
     const qType = document.getElementById("input-q-type").value;
@@ -1726,17 +1854,26 @@ function switchManagerTopic(topicKey) {
     const tabSci = document.getElementById("tab-mgr-science");
     const tabHist = document.getElementById("tab-mgr-history");
     const label = document.getElementById("form-topic-label");
+    const bulkLabel = document.getElementById("bulk-topic-label");
 
     if (topicKey === "science") {
         tabSci.className = "px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow-sm cursor-pointer transition";
         tabHist.className = "px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 cursor-pointer transition";
         label.textContent = "Khoa học";
         label.className = "text-emerald-700";
+        if (bulkLabel) {
+            bulkLabel.textContent = "Khoa học";
+            bulkLabel.className = "text-emerald-700";
+        }
     } else {
         tabHist.className = "px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-500 text-white shadow-sm cursor-pointer transition";
         tabSci.className = "px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-100 text-emerald-900 hover:bg-emerald-200 cursor-pointer transition";
         label.textContent = "Lịch sử & Địa lí";
         label.className = "text-amber-700";
+        if (bulkLabel) {
+            bulkLabel.textContent = "Lịch sử & Địa lí";
+            bulkLabel.className = "text-amber-700";
+        }
     }
 
     renderManagerList();
@@ -1886,7 +2023,7 @@ function cancelEditQuestion() {
 
     const topicName = managerTopic === "science" ? "Khoa học" : "Lịch sử & Địa lí";
     const colorClass = managerTopic === "science" ? "text-emerald-700" : "text-amber-700";
-    document.getElementById("form-heading").innerHTML = `➕ Thêm câu hỏi mới vào môn <span id="form-topic-label" class="${colorClass}">${topicName}</span>`;
+    document.getElementById("form-heading").innerHTML = `➕ Thêm từng câu hỏi vào môn <span id="form-topic-label" class="${colorClass}">${topicName}</span>`;
     document.getElementById("submit-question-btn").innerHTML = '<i class="fa-solid fa-plus"></i> <span>Lưu câu hỏi</span>';
     document.getElementById("cancel-edit-btn").classList.add("hidden");
 }
