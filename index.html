@@ -73,7 +73,6 @@ h1, h2, h3, h4 {
     pointer-events: none;
 }
 
-/* ÁNH LẤP LÁNH BLING */
 @keyframes twinkle {
     0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
     50% { opacity: 1; transform: scale(1.18) rotate(12deg); }
@@ -82,6 +81,11 @@ h1, h2, h3, h4 {
 @keyframes gentleFloat {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-8px); }
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .sparkle {
@@ -98,6 +102,10 @@ h1, h2, h3, h4 {
     animation: gentleFloat 4s ease-in-out infinite;
 }
 
+.modal-animate {
+    animation: fadeInScale 0.22s ease-out forwards;
+}
+
 .btn-bling {
     position: relative;
     overflow: hidden;
@@ -107,6 +115,7 @@ h1, h2, h3, h4 {
     border-radius: 15px;
     box-shadow: 0 10px 22px rgba(236, 72, 153, 0.28);
     transition: transform 0.18s ease, box-shadow 0.2s ease;
+    cursor: pointer;
 }
 
 .btn-bling:hover {
@@ -143,6 +152,28 @@ h1, h2, h3, h4 {
     border-color: #f472b6;
     box-shadow: 0 16px 32px rgba(147, 51, 234, 0.12);
 }
+
+.quiz-option {
+    transition: all 0.18s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+    transform: translateX(4px);
+    border-color: #a855f7;
+    background-color: #faf5ff;
+}
+
+.quiz-option.correct {
+    background: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    color: #065f46 !important;
+}
+
+.quiz-option.wrong {
+    background: #fef2f2 !important;
+    border-color: #ef4444 !important;
+    color: #991b1b !important;
+}
 </style>
 </head>
 <body>
@@ -151,7 +182,6 @@ h1, h2, h3, h4 {
 <header class="topbar sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
         <a href="#top" class="flex items-center gap-3.5 min-w-0">
-            <!-- AVATAR CÁ HEO -->
             <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-pink-500 p-[2px] shadow-md shrink-0">
                 <div class="w-full h-full rounded-[14px] bg-white/95 flex items-center justify-center text-2xl">
                     🐬
@@ -165,31 +195,32 @@ h1, h2, h3, h4 {
             </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
             <a href="#top" class="hover:text-pink-600 transition">Trang chủ</a>
             <a href="#zones" class="hover:text-pink-600 transition">Vùng khám phá</a>
+            <a href="#quiz-game" class="hover:text-pink-600 transition text-purple-700 font-bold">Trò chơi</a>
+            <a href="#teacher-manager" class="hover:text-pink-600 transition">Nhập câu hỏi</a>
             <a href="#resources" class="hover:text-pink-600 transition">Học liệu</a>
-            <a href="#teachers" class="hover:text-pink-600 transition">Cộng đồng</a>
         </nav>
 
-        <a href="#resources" class="btn-bling px-4 sm:px-5 py-2.5 text-sm inline-flex items-center gap-2 shrink-0">
-            <i class="fa-solid fa-sparkles text-xs"></i>
-            <span>Khám phá ngay</span>
+        <a href="#quiz-game" class="btn-bling px-4 sm:px-5 py-2.5 text-sm inline-flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-gamepad text-xs"></i>
+            <span>Chơi ngay</span>
         </a>
     </div>
 
-    <div class="md:hidden border-t border-purple-100 px-4 py-2 flex items-center justify-around text-xs font-semibold text-purple-900 bg-white/95">
+    <div class="md:hidden border-t border-purple-100 px-3 py-2 flex items-center justify-around text-xs font-semibold text-purple-900 bg-white/95">
         <a href="#top" class="py-1">Trang chủ</a>
-        <a href="#zones" class="py-1">Vùng khám phá</a>
-        <a href="#resources" class="py-1">Học liệu</a>
-        <a href="#teachers" class="py-1">Cộng đồng</a>
+        <a href="#zones" class="py-1">Vùng biển</a>
+        <a href="#quiz-game" class="py-1 text-pink-600 font-bold">Trò chơi</a>
+        <a href="#teacher-manager" class="py-1">Nhập câu hỏi</a>
     </div>
 </header>
 
 <!-- MAIN -->
 <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-16">
 
-    <!-- HERO CÓ NHÂN VẬT BỌT BIỂN & HIỆU ỨNG BLING -->
+    <!-- HERO -->
     <section class="hero-bling text-white px-6 py-11 sm:px-12 sm:py-14">
         <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
@@ -207,12 +238,13 @@ h1, h2, h3, h4 {
                 </p>
 
                 <div class="flex flex-wrap gap-3.5 justify-center lg:justify-start pt-2">
-                    <a href="#zones" class="btn-bling px-6 py-3.5 text-sm sm:text-base inline-flex items-center gap-2">
+                    <a href="#quiz-game" class="btn-bling px-6 py-3.5 text-sm sm:text-base inline-flex items-center gap-2">
                         <i class="fa-solid fa-compass"></i>
-                        <span>Bắt đầu hành trình</span>
+                        <span>Thử thách trắc nghiệm</span>
                     </a>
-                    <a href="#teachers" class="px-6 py-3.5 rounded-2xl bg-white/15 border border-white/30 text-white text-sm sm:text-base font-semibold hover:bg-white/25 transition">
-                        Góc thầy cô chia sẻ
+                    <a href="#teacher-manager" class="px-6 py-3.5 rounded-2xl bg-white/15 border border-white/30 text-white text-sm sm:text-base font-semibold hover:bg-white/25 transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Góc giáo viên nhập câu hỏi</span>
                     </a>
                 </div>
             </div>
@@ -253,7 +285,7 @@ h1, h2, h3, h4 {
                 <h2 class="text-2xl sm:text-3xl font-bold mt-1">Các vùng biển môn học</h2>
             </div>
             <p class="text-sm text-slate-600 max-w-md">
-                Mỗi vùng biển là một ngăn học liệu gọn gàng theo từng môn học của bậc Tiểu học.
+                Bấm vào <strong>Rạn San Hô (Khoa học)</strong> hoặc <strong>Biển Khám Phá (Sử &amp; Địa)</strong> để nhập tên và bắt đầu thử thách ngay!
             </p>
         </div>
 
@@ -276,23 +308,25 @@ h1, h2, h3, h4 {
                 <p class="text-sm text-slate-600">Đọc hiểu hay, mở rộng vốn từ và góc viết sáng tạo.</p>
             </div>
 
-            <div class="ocean-card p-5 space-y-2.5">
+            <!-- KHOA HỌC - BẤM ĐỂ NHẬP TÊN & CHƠI -->
+            <button type="button" onclick="openNamePrompt('science')" class="ocean-card p-5 space-y-2.5 text-left cursor-pointer border-emerald-200 hover:border-emerald-400 group">
                 <div class="flex items-center justify-between">
-                    <span class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">🪸</span>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Khoa học</span>
+                    <span class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl group-hover:scale-110 transition">🪸</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Chơi ngay ▶</span>
                 </div>
-                <h3 class="text-lg font-bold">Rạn San Hô</h3>
-                <p class="text-sm text-slate-600">Phiếu quan sát thiên nhiên, thí nghiệm nhỏ và môi trường.</p>
-            </div>
+                <h3 class="text-lg font-bold group-hover:text-emerald-700 transition">Rạn San Hô</h3>
+                <p class="text-sm text-slate-600">Trắc nghiệm Khoa học: thiên nhiên, thí nghiệm nhỏ và môi trường.</p>
+            </button>
 
-            <div class="ocean-card p-5 space-y-2.5">
+            <!-- LỊCH SỬ & ĐỊA LÍ - BẤM ĐỂ NHẬP TÊN & CHƠI -->
+            <button type="button" onclick="openNamePrompt('history')" class="ocean-card p-5 space-y-2.5 text-left cursor-pointer border-amber-200 hover:border-amber-400 group">
                 <div class="flex items-center justify-between">
-                    <span class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">🗺️</span>
-                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Sử &amp; Địa</span>
+                    <span class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl group-hover:scale-110 transition">🗺️</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Chơi ngay ▶</span>
                 </div>
-                <h3 class="text-lg font-bold">Biển Khám Phá</h3>
-                <p class="text-sm text-slate-600">Hành trình quê hương, bản đồ và tư liệu địa phương.</p>
-            </div>
+                <h3 class="text-lg font-bold group-hover:text-amber-700 transition">Biển Khám Phá</h3>
+                <p class="text-sm text-slate-600">Trắc nghiệm Sử &amp; Địa: quê hương, bản đồ và tư liệu địa phương.</p>
+            </button>
 
             <div class="ocean-card p-5 space-y-2.5">
                 <div class="flex items-center justify-between">
@@ -301,6 +335,311 @@ h1, h2, h3, h4 {
                 </div>
                 <h3 class="text-lg font-bold">Đảo Kết Nối</h3>
                 <p class="text-sm text-slate-600">Từ vựng sinh động, mẫu câu quen thuộc và hoạt động nhóm.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHU VỰC TRÒ CHƠI TRẮC NGHIỆM -->
+    <section id="quiz-game" class="space-y-6 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-pink-600">🎮 Đấu trường Bọt Biển</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">Trò chơi Trắc nghiệm Tri thức</h2>
+            </div>
+            <p class="text-sm text-slate-600">
+                Điền tên của em để bắt đầu hành trình và xem bảng kết quả Đúng / Sai sau khi hoàn thành!
+            </p>
+        </div>
+
+        <div class="ocean-card p-6 sm:p-9 bg-gradient-to-br from-white via-sky-50/40 to-pink-50/40">
+            <!-- MÀN HÌNH 1: CHỌN CHỦ ĐỀ -->
+            <div id="quiz-start-screen" class="space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-purple-50/80 border border-purple-100 rounded-2xl px-4 py-3">
+                    <div class="flex items-center gap-2.5 text-sm font-semibold text-indigo-950">
+                        <span class="text-xl">🐬</span>
+                        <span>Bọt Biển nhắc nhỏ: Em hãy chọn một vùng biển bên dưới để nhập tên và bắt đầu nhé!</span>
+                    </div>
+                    <button type="button" onclick="toggleSound()" id="sound-toggle-btn" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-white border border-purple-200 text-purple-800 hover:bg-purple-100 transition cursor-pointer">
+                        🔊 Âm thanh: Bật
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Thẻ Lịch sử & Địa lí -->
+                    <button type="button" onclick="openNamePrompt('history')" class="group text-left p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-amber-50 via-orange-50 to-white border-2 border-amber-200 hover:border-amber-400 shadow-sm hover:shadow-xl transition-all cursor-pointer">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-400/20 text-3xl flex items-center justify-center group-hover:scale-110 transition">
+                                🗺️
+                            </div>
+                            <span id="best-history" class="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800">
+                                Kỷ lục: 0 điểm
+                            </span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-amber-950 mb-2">Biển Khám Phá (Lịch sử &amp; Địa lí)</h3>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Khám phá danh thắng, bản đồ đất nước, truyền thống lịch sử và nét đẹp quê hương.
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-sm font-bold text-amber-700 group-hover:translate-x-1 transition">
+                            <span>Nhập tên &amp; Bắt đầu (<span id="count-history">10</span> câu)</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </button>
+
+                    <!-- Thẻ Khoa học -->
+                    <button type="button" onclick="openNamePrompt('science')" class="group text-left p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-emerald-50 via-teal-50 to-white border-2 border-emerald-200 hover:border-emerald-400 shadow-sm hover:shadow-xl transition-all cursor-pointer">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-400/20 text-3xl flex items-center justify-center group-hover:scale-110 transition">
+                                🪸
+                            </div>
+                            <span id="best-science" class="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800">
+                                Kỷ lục: 0 điểm
+                            </span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-950 mb-2">Rạn San Hô (Khoa học)</h3>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Tìm hiểu thế giới tự nhiên, vòng tuần hoàn nước, thực vật, động vật và bảo vệ môi trường.
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-sm font-bold text-emerald-700 group-hover:translate-x-1 transition">
+                            <span>Nhập tên &amp; Bắt đầu (<span id="count-science">10</span> câu)</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH 2: ĐANG CHƠI -->
+            <div id="quiz-play-screen" class="hidden space-y-6">
+                <!-- Thanh thông tin trên -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-purple-100">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" onclick="backToMenu()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> Đổi vùng biển
+                        </button>
+                        <span id="quiz-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                            🪸 Khoa học
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-100 text-sky-900">
+                            👤 <span id="player-name-display">Bạn nhỏ</span>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="text-sm font-bold text-indigo-950">
+                            Câu <span id="q-current" class="text-pink-600">1</span>/<span id="q-total">10</span>
+                        </div>
+                        <div class="px-3.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-sm font-extrabold">
+                            ⭐ <span id="q-score">0</span> điểm
+                        </div>
+                        <div id="timer-box" class="px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-sm font-extrabold min-w-[74px] text-center">
+                            ⏱️ <span id="q-timer">20</span>s
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến độ -->
+                <div class="w-full h-2.5 bg-purple-100 rounded-full overflow-hidden">
+                    <div id="q-progress" class="h-full bg-gradient-to-r from-sky-500 via-purple-500 to-pink-500 transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <!-- Nội dung câu hỏi -->
+                <div class="bg-white rounded-2xl p-5 sm:p-7 border border-purple-100 shadow-sm">
+                    <div class="text-xs font-bold uppercase tracking-wider text-purple-600 mb-2">Câu hỏi dành cho <span id="q-student-inline">em</span></div>
+                    <h3 id="q-text" class="text-lg sm:text-2xl font-bold text-indigo-950 leading-snug">
+                        Đang tải câu hỏi...
+                    </h3>
+                </div>
+
+                <!-- 4 Đáp án -->
+                <div id="q-options" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+
+                <!-- Giải thích & nút tiếp theo -->
+                <div id="q-feedback" class="hidden rounded-2xl p-4 sm:p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div id="feedback-title" class="font-extrabold text-base"></div>
+                        <p id="feedback-explain" class="text-sm text-slate-700"></p>
+                    </div>
+                    <button type="button" onclick="nextQuestion()" id="next-btn" class="btn-bling px-5 py-3 text-sm shrink-0">
+                        Câu tiếp theo <i class="fa-solid fa-forward ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MÀN HÌNH 3: KẾT QUẢ & XEM LẠI ĐÁP ÁN ĐÚNG / SAI -->
+            <div id="quiz-result-screen" class="hidden space-y-8 py-2">
+                <!-- Bảng vinh danh tổng kết -->
+                <div class="text-center space-y-5 bg-gradient-to-br from-sky-50 via-white to-pink-50 border border-purple-100 rounded-3xl p-6 sm:p-8">
+                    <div id="result-emoji" class="text-6xl">🏆</div>
+                    <div class="space-y-1">
+                        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-purple-100 text-purple-800 text-xs sm:text-sm font-bold">
+                            <span>🐬 Chúc mừng nhà thám hiểm:</span>
+                            <span id="result-player-name" class="text-pink-600 underline"></span>
+                        </div>
+                        <h3 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-indigo-950 pt-1">Hoàn thành xuất sắc!</h3>
+                        <p id="result-subtitle" class="text-sm sm:text-base text-slate-600"></p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto">
+                        <div class="p-4 rounded-2xl bg-white border border-purple-100 shadow-sm">
+                            <div class="text-xs font-semibold text-slate-500">Tổng điểm</div>
+                            <div id="res-points" class="text-xl sm:text-2xl font-extrabold text-pink-600 mt-1">0</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                            <div class="text-xs font-semibold text-emerald-700">Số câu đúng</div>
+                            <div id="res-correct" class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">0/0</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                            <div class="text-xs font-semibold text-rose-700">Số câu sai</div>
+                            <div id="res-wrong" class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">0/0</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 pt-1">
+                        <button type="button" onclick="replayCurrentTopic()" class="btn-bling px-6 py-3 text-sm inline-flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Chơi lại vùng này</span>
+                        </button>
+                        <button type="button" onclick="backToMenu()" class="px-6 py-3 rounded-2xl bg-white border border-purple-200 text-indigo-950 text-sm font-bold hover:bg-purple-50 transition cursor-pointer">
+                            Chọn vùng biển khác
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BẢNG RÀ SOÁT ĐÁP ÁN CHI TIẾT (ĐÚNG CÂU NÀO, SAI CÂU NÀO) -->
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-100 pb-3">
+                        <div>
+                            <h4 class="text-lg sm:text-xl font-extrabold text-indigo-950">
+                                📋 Chi tiết bài làm của <span id="review-student-name" class="text-pink-600">em</span>
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600">Xem lại từng câu hỏi để biết câu nào đúng, câu nào cần lưu ý nhé.</p>
+                        </div>
+
+                        <!-- Bộ lọc nhanh -->
+                        <div class="flex items-center gap-2 text-xs font-bold">
+                            <button type="button" onclick="filterReview('all')" id="filter-all" class="px-3 py-1.5 rounded-xl bg-indigo-900 text-white cursor-pointer">
+                                Tất cả
+                            </button>
+                            <button type="button" onclick="filterReview('correct')" id="filter-correct" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 hover:bg-emerald-200 cursor-pointer">
+                                ✅ Câu đúng
+                            </button>
+                            <button type="button" onclick="filterReview('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 hover:bg-rose-200 cursor-pointer">
+                                ❌ Câu sai
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="review-list" class="space-y-3.5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHU VỰC DÀNH CHO GIÁO VIÊN: NHẬP & QUẢN LÝ CÂU HỎI -->
+    <section id="teacher-manager" class="space-y-6 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-700">👩‍🏫 Góc soạn học liệu giáo viên</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">Quản lý &amp; Nhập câu hỏi trắc nghiệm</h2>
+            </div>
+            <p class="text-sm text-slate-600 max-w-md">
+                Thầy cô có thể thêm câu hỏi mới, chỉnh sửa hoặc xóa câu hỏi cho <strong>Khoa học</strong> và <strong>Lịch sử &amp; Địa lí</strong> ngay tại đây.
+            </p>
+        </div>
+
+        <div class="ocean-card p-6 sm:p-8 space-y-6">
+            <!-- Thanh chọn môn & công cụ sao lưu -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-purple-100">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="switchManagerTopic('science')" id="tab-mgr-science" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow-sm cursor-pointer transition">
+                        🪸 Môn Khoa học (<span id="mgr-count-science">10</span>)
+                    </button>
+                    <button type="button" onclick="switchManagerTopic('history')" id="tab-mgr-history" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 cursor-pointer transition">
+                        🗺️ Lịch sử &amp; Địa lí (<span id="mgr-count-history">10</span>)
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="exportQuestionsJSON()" class="px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold hover:bg-sky-100 transition cursor-pointer">
+                        <i class="fa-solid fa-download mr-1"></i> Tải bộ câu hỏi (.json)
+                    </button>
+                    <button type="button" onclick="resetDefaultQuestions()" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-200 transition cursor-pointer">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Khôi phục mặc định
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form nhập / sửa câu hỏi -->
+            <form id="question-form" onsubmit="saveTeacherQuestion(event)" class="bg-purple-50/60 border border-purple-100 rounded-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 id="form-heading" class="text-base sm:text-lg font-extrabold text-indigo-950">
+                        ➕ Thêm câu hỏi mới vào môn <span id="form-topic-label" class="text-emerald-700">Khoa học</span>
+                    </h3>
+                    <button type="button" id="cancel-edit-btn" onclick="cancelEditQuestion()" class="hidden text-xs font-bold text-rose-600 hover:underline cursor-pointer">
+                        Hủy chỉnh sửa
+                    </button>
+                </div>
+
+                <input type="hidden" id="edit-index" value="-1">
+
+                <div>
+                    <label for="input-q-text" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Nội dung câu hỏi *</label>
+                    <textarea id="input-q-text" rows="2" required placeholder="Ví dụ: Bộ phận nào của cây giúp hút nước và muối khoáng từ đất?" class="w-full rounded-xl border border-purple-200 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-pink-500"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="input-opt-0" class="block text-xs font-bold text-slate-700 mb-1">Đáp án A *</label>
+                        <input id="input-opt-0" type="text" required placeholder="Nhập lựa chọn A..." class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-pink-500">
+                    </div>
+                    <div>
+                        <label for="input-opt-1" class="block text-xs font-bold text-slate-700 mb-1">Đáp án B *</label>
+                        <input id="input-opt-1" type="text" required placeholder="Nhập lựa chọn B..." class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-pink-500">
+                    </div>
+                    <div>
+                        <label for="input-opt-2" class="block text-xs font-bold text-slate-700 mb-1">Đáp án C *</label>
+                        <input id="input-opt-2" type="text" required placeholder="Nhập lựa chọn C..." class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-pink-500">
+                    </div>
+                    <div>
+                        <label for="input-opt-3" class="block text-xs font-bold text-slate-700 mb-1">Đáp án D *</label>
+                        <input id="input-opt-3" type="text" required placeholder="Nhập lựa chọn D..." class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2 text-sm focus:outline-none focus:border-pink-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+                    <div class="md:col-span-4">
+                        <label for="input-correct" class="block text-xs font-bold text-slate-700 mb-1">Đáp án đúng *</label>
+                        <select id="input-correct" class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm font-bold text-emerald-800 focus:outline-none focus:border-pink-500">
+                            <option value="0">Đáp án A</option>
+                            <option value="1">Đáp án B</option>
+                            <option value="2">Đáp án C</option>
+                            <option value="3">Đáp án D</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-8">
+                        <label for="input-explain" class="block text-xs font-bold text-slate-700 mb-1">Giải thích ngắn gọn (hiện sau khi HS trả lời)</label>
+                        <input id="input-explain" type="text" placeholder="Ví dụ: Rễ cây có lông hút giúp hút nước và muối khoáng nuôi cây." class="w-full rounded-xl border border-purple-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-pink-500">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <span class="text-xs text-slate-500">
+                        <i class="fa-solid fa-circle-info text-purple-500 mr-1"></i> Dữ liệu câu hỏi được lưu tự động trên trình duyệt này.
+                    </span>
+                    <button type="submit" id="submit-question-btn" class="btn-bling px-6 py-2.5 text-sm inline-flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Lưu câu hỏi</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Danh sách câu hỏi hiện có của môn đang chọn -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <h4 class="text-sm sm:text-base font-extrabold text-indigo-950">
+                        Danh sách câu hỏi hiện có (<span id="mgr-list-total">10</span> câu)
+                    </h4>
+                </div>
+                <div id="manager-question-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
             </div>
         </div>
     </section>
@@ -346,7 +685,7 @@ h1, h2, h3, h4 {
                 <span class="text-xs font-bold uppercase tracking-widest text-pink-600">🤝 Cộng đồng giáo viên</span>
                 <h2 class="text-2xl sm:text-3xl font-bold">Cùng nhau làm giàu Đại Dương Tri Thức</h2>
                 <p class="text-[15px] sm:text-base text-slate-600 leading-relaxed">
-                    Giao diện ngoài đã sẵn sàng với avatar cá heo, nhân vật Bọt Biển và sắc màu lấp lánh vừa đủ. Bước tiếp theo mình có thể thêm danh sách học liệu mẫu, bộ lọc hoặc chức năng đăng tài nguyên nhé.
+                    Thầy cô có thể tùy chỉnh bộ câu hỏi trắc nghiệm theo từng bài học trên lớp để học sinh tự luyện tập, kiểm tra đáp án đúng/sai ngay lập tức.
                 </p>
             </div>
             <div class="text-5xl shrink-0">🐬✨</div>
@@ -354,6 +693,48 @@ h1, h2, h3, h4 {
     </section>
 
 </main>
+
+<!-- HỘP THOẠI NHẬP TÊN HỌC SINH TRƯỚC KHI VÀO VÙNG CHƠI -->
+<div id="name-modal" class="hidden fixed inset-0 z-50 bg-indigo-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-animate bg-white w-full max-w-md rounded-3xl p-6 sm:p-7 border-2 border-purple-200 shadow-2xl space-y-5 relative">
+        <button type="button" onclick="closeNameModal()" aria-label="Đóng" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="flex items-center gap-3.5">
+            <div id="modal-topic-icon" class="w-14 h-14 rounded-2xl bg-emerald-100 text-3xl flex items-center justify-center shrink-0">
+                🪸
+            </div>
+            <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-pink-600">Chào mừng nhà thám hiểm</div>
+                <h3 id="modal-topic-title" class="text-xl font-extrabold text-indigo-950">Rạn San Hô (Khoa học)</h3>
+            </div>
+        </div>
+
+        <p class="text-sm text-slate-600 leading-relaxed">
+            Bọt Biển 🐬 muốn biết tên của em để ghi lên bảng tổng kết và chấm điểm bài làm nhé!
+        </p>
+
+        <form onsubmit="confirmStudentName(event)" class="space-y-4">
+            <div>
+                <label for="student-name-input" class="block text-xs font-bold uppercase tracking-wider text-indigo-950 mb-1.5">
+                    Họ và tên (hoặc Tên + Lớp) *
+                </label>
+                <input id="student-name-input" type="text" required maxlength="40" placeholder="Ví dụ: Nguyễn Minh Anh - 4C" class="w-full rounded-2xl border-2 border-purple-200 px-4 py-3 text-base font-semibold text-indigo-950 focus:outline-none focus:border-pink-500">
+            </div>
+
+            <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button type="button" onclick="closeNameModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer">
+                    Hủy
+                </button>
+                <button type="submit" class="btn-bling px-6 py-2.5 text-sm inline-flex items-center gap-2">
+                    <span>Vào chơi ngay</span>
+                    <i class="fa-solid fa-rocket"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
 
 <!-- FOOTER -->
 <footer class="bg-indigo-950 text-indigo-100 px-4 sm:px-6 py-9 mt-12">
@@ -368,6 +749,766 @@ h1, h2, h3, h4 {
         <div class="text-xs text-indigo-300/80">© 2026 Đại Dương Tri Thức</div>
     </div>
 </footer>
+
+<script>
+const STORAGE_KEY_QUESTIONS = "ddtt_quiz_bank_v1";
+const STORAGE_KEY_STUDENT = "ddtt_last_student_name";
+
+const DEFAULT_QUIZ_DATA = {
+    history: {
+        title: "Biển Khám Phá (Lịch sử & Địa lí)",
+        shortTitle: "Lịch sử & Địa lí",
+        icon: "🗺️",
+        badgeClass: "bg-amber-100 text-amber-800",
+        questions: [
+            {
+                q: "Vịnh biển nổi tiếng nào được UNESCO công nhận là Di sản Thiên nhiên Thế giới?",
+                options: ["Vịnh Hạ Long", "Vịnh Vân Phong", "Vịnh Cam Ranh", "Vịnh Xuân Đài"],
+                answer: 0,
+                explain: "Vịnh Hạ Long (tỉnh Quảng Ninh) nổi tiếng với hàng nghìn đảo đá vôi kỳ vĩ."
+            },
+            {
+                q: "Đỉnh núi nào được mệnh danh là 'Nóc nhà Đông Dương'?",
+                options: ["Núi Bà Đen", "Đỉnh Phan-xi-păng", "Núi Langbiang", "Đỉnh Bạch Mã"],
+                answer: 1,
+                explain: "Đỉnh Phan-xi-păng nằm trên dãy Hoàng Liên Sơn, cao 3.143m."
+            },
+            {
+                q: "Vị vua nào đã dời đô từ Hoa Lư về thành Đại La và đổi tên thành Thăng Long năm 1010?",
+                options: ["Đinh Tiên Hoàng", "Lê Đại Hành", "Lý Thái Tổ", "Trần Nhân Tông"],
+                answer: 2,
+                explain: "Năm 1010, vua Lý Thái Tổ ban Chiếu dời đô, mở đầu thời kỳ phát triển rực rỡ của Thăng Long."
+            },
+            {
+                q: "Chiến thắng Bạch Đằng năm 938 gắn liền với tên tuổi của vị anh hùng dân tộc nào?",
+                options: ["Ngô Quyền", "Lý Thường Kiệt", "Trần Hưng Đạo", "Quang Trung"],
+                answer: 0,
+                explain: "Ngô Quyền dùng kế đóng cọc gỗ đầu nhọn trên sông Bạch Đằng, đánh tan quân Nam Hán năm 938."
+            },
+            {
+                q: "Hai quần đảo lớn của Việt Nam nằm ở Biển Đông là gì?",
+                options: ["Cát Bà và Phú Quốc", "Hoàng Sa và Trường Sa", "Côn Đảo và Lý Sơn", "Bạch Long Vĩ và Thổ Chu"],
+                answer: 1,
+                explain: "Quần đảo Hoàng Sa và quần đảo Trường Sa là phần lãnh thổ thiêng liêng của Việt Nam."
+            },
+            {
+                q: "Kinh đô đầu tiên của nước Văn Lang thời các vua Hùng đặt ở đâu?",
+                options: ["Cổ Loa (Hà Nội)", "Hoa Lư (Ninh Bình)", "Phong Châu (Phú Thọ)", "Phú Xuân (Huế)"],
+                answer: 2,
+                explain: "Kinh đô của nước Văn Lang đặt tại Phong Châu (nay thuộc tỉnh Phú Thọ)."
+            },
+            {
+                q: "Cố đô Huế nằm bên dòng sông thơ mộng nào?",
+                options: ["Sông Hồng", "Sông Hương", "Sông Hàn", "Sông Tiền"],
+                answer: 1,
+                explain: "Sông Hương chảy qua lòng thành phố Huế, gắn liền với Quần thể Di tích Cố đô Huế."
+            },
+            {
+                q: "Nghề làm gốm truyền thống lâu đời bậc nhất Đông Nam Á tại Ninh Thuận (Khánh Hòa) là làng gốm nào?",
+                options: ["Gốm Bát Tràng", "Gốm Bàu Trúc", "Gốm Chu Đậu", "Gốm Phù Lãng"],
+                answer: 1,
+                explain: "Làng gốm Bàu Trúc của người Chăm nổi tiếng với kỹ thuật nặn tay hoàn toàn không dùng bàn xoay."
+            },
+            {
+                q: "Đồng bằng nào có diện tích lớn nhất nước ta?",
+                options: ["Đồng bằng Bắc Bộ", "Đồng bằng duyên hải miền Trung", "Đồng bằng Nam Bộ", "Đồng bằng Thanh Hóa"],
+                answer: 2,
+                explain: "Đồng bằng Nam Bộ là đồng bằng lớn nhất cả nước, là vựa lúa và trái cây lớn của Việt Nam."
+            },
+            {
+                q: "Trên bản đồ, hướng phía trên thường chỉ hướng nào?",
+                options: ["Hướng Nam", "Hướng Đông", "Hướng Tây", "Hướng Bắc"],
+                answer: 3,
+                explain: "Theo quy ước bản đồ thông thường, phía trên là hướng Bắc, phía dưới là hướng Nam."
+            }
+        ]
+    },
+    science: {
+        title: "Rạn San Hô (Khoa học)",
+        shortTitle: "Khoa học",
+        icon: "🪸",
+        badgeClass: "bg-emerald-100 text-emerald-800",
+        questions: [
+            {
+                q: "Quá trình cây xanh sử dụng ánh sáng mặt trời để tạo ra chất dinh dưỡng gọi là gì?",
+                options: ["Hô hấp", "Quang hợp", "Thoát hơi nước", "Nảy mầm"],
+                answer: 1,
+                explain: "Nhờ chất diệp lục ở lá và ánh sáng mặt trời, cây xanh quang hợp tạo ra chất hữu cơ và khí ô-xi."
+            },
+            {
+                q: "Nước ở thể lỏng chuyển sang thể hơi khi gặp nhiệt độ cao gọi là hiện tượng gì?",
+                options: ["Ngưng tụ", "Đông đặc", "Bay hơi", "Nóng chảy"],
+                answer: 2,
+                explain: "Khi được đun nóng hoặc dưới ánh nắng mặt trời, nước bay hơi thành hơi nước."
+            },
+            {
+                q: "Khí nào trong không khí rất cần thiết cho sự hô hấp của con người và động vật?",
+                options: ["Khí các-bô-níc", "Khí ô-xi", "Khí ni-tơ", "Khí hi-đrô"],
+                answer: 1,
+                explain: "Con người và động vật hít khí ô-xi để duy trì sự sống và thải ra khí các-bô-níc."
+            },
+            {
+                q: "Nhóm thức ăn nào cung cấp nhiều chất đạm giúp xây dựng và đổi mới cơ thể?",
+                options: ["Cơm, bánh mì, khoai", "Thịt, cá, trứng, đậu phụ", "Rau cải, cam, táo", "Dầu ăn, mỡ, bơ"],
+                answer: 1,
+                explain: "Thịt, cá, trứng, sữa và các loại đậu rất giàu chất đạm (protein)."
+            },
+            {
+                q: "Âm thanh được tạo ra khi nào?",
+                options: ["Khi vật đứng yên hoàn toàn", "Khi vật rung động", "Khi vật được chiếu sáng", "Khi vật bị làm lạnh"],
+                answer: 1,
+                explain: "Mọi âm thanh đều phát ra từ sự rung động của các vật thể (nguồn âm)."
+            },
+            {
+                q: "Bộ phận nào của cây có chức năng hút nước và muối khoáng từ đất?",
+                options: ["Lá cây", "Hoa", "Rễ cây", "Quả"],
+                answer: 2,
+                explain: "Rễ cây bám chặt vào đất và có các lông hút để hút nước cùng muối khoáng nuôi cây."
+            },
+            {
+                q: "Vật liệu nào sau đây dẫn nhiệt tốt nhất?",
+                options: ["Gỗ khô", "Nhựa", "Kim loại (nhôm, đồng)", "Vải len"],
+                answer: 2,
+                explain: "Kim loại như đồng, nhôm, sắt dẫn nhiệt tốt nên thường dùng làm nồi, chảo nấu ăn."
+            },
+            {
+                q: "Nước tinh khiết có đặc điểm nào sau đây?",
+                options: ["Có màu trắng đục, vị ngọt", "Không màu, không mùi, không vị", "Có mùi thơm nhẹ, có hình dạng cố định", "Không chảy được"],
+                answer: 1,
+                explain: "Nước tinh khiết trong suốt, không màu, không mùi, không vị và không có hình dạng nhất định."
+            },
+            {
+                q: "Hành động nào giúp tiết kiệm điện và bảo vệ môi trường?",
+                options: ["Bật đèn cả ngày khi trời nắng", "Tắt các thiết bị điện khi không sử dụng", "Mở cửa tủ lạnh thật lâu", "Để tivi chạy suốt đêm"],
+                answer: 1,
+                explain: "Tắt thiết bị điện khi ra khỏi phòng giúp tiết kiệm năng lượng và bảo vệ môi trường."
+            },
+            {
+                q: "Nguồn năng lượng chủ yếu duy trì sự sống trên Trái Đất là gì?",
+                options: ["Năng lượng gió", "Năng lượng Mặt Trời", "Năng lượng từ than đá", "Năng lượng thủy triều"],
+                answer: 1,
+                explain: "Mặt Trời cung cấp ánh sáng và nhiệt giúp cây cối quang hợp và sưởi ấm Trái Đất."
+            }
+        ]
+    }
+};
+
+let quizBank = loadQuizBank();
+let pendingTopic = null;
+let currentTopic = null;
+let currentPlayerName = "";
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let correctCount = 0;
+let timerInterval = null;
+let timeLeft = 20;
+let soundEnabled = true;
+let audioCtx = null;
+let attemptHistory = []; // Lưu chi tiết từng câu làm để hiện Đúng/Sai cuối lượt
+let managerTopic = "science";
+
+function loadQuizBank() {
+    try {
+        const saved = localStorage.getItem(STORAGE_KEY_QUESTIONS);
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.history && parsed.science) {
+                return parsed;
+            }
+        }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_QUIZ_DATA));
+}
+
+function saveQuizBank() {
+    try {
+        localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(quizBank));
+    } catch (e) {}
+    updateAllCounters();
+}
+
+function updateAllCounters() {
+    const hLen = quizBank.history.questions.length;
+    const sLen = quizBank.science.questions.length;
+
+    const cHist = document.getElementById("count-history");
+    const cSci = document.getElementById("count-science");
+    const mHist = document.getElementById("mgr-count-history");
+    const mSci = document.getElementById("mgr-count-science");
+
+    if (cHist) cHist.textContent = hLen;
+    if (cSci) cSci.textContent = sLen;
+    if (mHist) mHist.textContent = hLen;
+    if (mSci) mSci.textContent = sLen;
+}
+
+function playTone(freq, duration, type = "sine") {
+    if (!soundEnabled) return;
+    try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById("sound-toggle-btn").textContent = soundEnabled ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+}
+
+function loadBestScores() {
+    const bestH = localStorage.getItem("ddtt_best_history") || 0;
+    const bestS = localStorage.getItem("ddtt_best_science") || 0;
+    document.getElementById("best-history").textContent = `Kỷ lục: ${bestH} điểm`;
+    document.getElementById("best-science").textContent = `Kỷ lục: ${bestS} điểm`;
+}
+
+function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+// MỞ HỘP THOẠI NHẬP TÊN HỌC SINH
+function openNamePrompt(topicKey) {
+    const topicObj = quizBank[topicKey];
+    if (!topicObj || topicObj.questions.length === 0) {
+        alert("Vùng này chưa có câu hỏi nào. Thầy cô hãy thêm câu hỏi ở mục Quản lý bên dưới nhé!");
+        return;
+    }
+
+    pendingTopic = topicKey;
+    const modal = document.getElementById("name-modal");
+    const iconEl = document.getElementById("modal-topic-icon");
+    const titleEl = document.getElementById("modal-topic-title");
+    const inputEl = document.getElementById("student-name-input");
+
+    iconEl.textContent = topicObj.icon;
+    iconEl.className = `w-14 h-14 rounded-2xl text-3xl flex items-center justify-center shrink-0 ${
+        topicKey === "science" ? "bg-emerald-100" : "bg-amber-100"
+    }`;
+    titleEl.textContent = topicObj.title;
+
+    const savedName = localStorage.getItem(STORAGE_KEY_STUDENT) || "";
+    inputEl.value = savedName;
+
+    modal.classList.remove("hidden");
+    setTimeout(() => {
+        inputEl.focus();
+        inputEl.select();
+    }, 60);
+}
+
+function closeNameModal() {
+    document.getElementById("name-modal").classList.add("hidden");
+    pendingTopic = null;
+}
+
+function confirmStudentName(event) {
+    event.preventDefault();
+    const inputEl = document.getElementById("student-name-input");
+    const rawName = inputEl.value.trim();
+    if (!rawName) {
+        inputEl.focus();
+        return;
+    }
+
+    currentPlayerName = rawName;
+    try {
+        localStorage.setItem(STORAGE_KEY_STUDENT, rawName);
+    } catch (e) {}
+
+    const chosenTopic = pendingTopic;
+    closeNameModal();
+
+    const gameSection = document.getElementById("quiz-game");
+    if (gameSection) {
+        gameSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    startQuiz(chosenTopic);
+}
+
+function startQuiz(topicKey) {
+    currentTopic = topicKey;
+    const data = quizBank[topicKey];
+    currentQuestions = shuffleArray(data.questions);
+    currentIndex = 0;
+    score = 0;
+    correctCount = 0;
+    attemptHistory = [];
+
+    const badge = document.getElementById("quiz-badge");
+    badge.textContent = `${data.icon} ${data.shortTitle}`;
+    badge.className = `px-3.5 py-1.5 rounded-full text-xs font-bold ${data.badgeClass}`;
+
+    document.getElementById("player-name-display").textContent = currentPlayerName;
+    document.getElementById("q-student-inline").textContent = currentPlayerName;
+    document.getElementById("q-total").textContent = currentQuestions.length;
+    document.getElementById("q-score").textContent = "0";
+
+    document.getElementById("quiz-start-screen").classList.add("hidden");
+    document.getElementById("quiz-result-screen").classList.add("hidden");
+    document.getElementById("quiz-play-screen").classList.remove("hidden");
+
+    renderQuestion();
+}
+
+function replayCurrentTopic() {
+    if (currentTopic) {
+        startQuiz(currentTopic);
+    }
+}
+
+function renderQuestion() {
+    clearInterval(timerInterval);
+    timeLeft = 20;
+    updateTimerUI();
+
+    const qObj = currentQuestions[currentIndex];
+    const total = currentQuestions.length;
+
+    document.getElementById("q-current").textContent = currentIndex + 1;
+    document.getElementById("q-progress").style.width = `${((currentIndex + 1) / total) * 100}%`;
+    document.getElementById("q-text").textContent = qObj.q;
+
+    const feedbackBox = document.getElementById("q-feedback");
+    feedbackBox.classList.add("hidden");
+
+    const optionsWrap = document.getElementById("q-options");
+    optionsWrap.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    qObj.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option w-full text-left p-4 rounded-2xl bg-white border-2 border-purple-100 flex items-center gap-3.5 font-semibold text-indigo-950 cursor-pointer";
+        btn.innerHTML = `
+            <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-800 font-extrabold text-sm flex items-center justify-center shrink-0">${letters[idx]}</span>
+            <span class="text-sm sm:text-base">${escapeHTML(opt)}</span>
+        `;
+        btn.onclick = () => selectAnswer(idx);
+        optionsWrap.appendChild(btn);
+    });
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            handleTimeOut();
+        }
+    }, 1000);
+}
+
+function updateTimerUI() {
+    const timerEl = document.getElementById("q-timer");
+    const boxEl = document.getElementById("timer-box");
+    timerEl.textContent = timeLeft;
+    if (timeLeft <= 5) {
+        boxEl.className = "px-3.5 py-1.5 rounded-xl bg-rose-100 text-rose-800 text-sm font-extrabold min-w-[74px] text-center";
+    } else {
+        boxEl.className = "px-3.5 py-1.5 rounded-xl bg-sky-100 text-sky-900 text-sm font-extrabold min-w-[74px] text-center";
+    }
+}
+
+function selectAnswer(chosenIndex) {
+    clearInterval(timerInterval);
+    const qObj = currentQuestions[currentIndex];
+    const buttons = document.querySelectorAll("#q-options button");
+
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === qObj.answer) {
+            btn.classList.add("correct");
+        } else if (idx === chosenIndex) {
+            btn.classList.add("wrong");
+        }
+    });
+
+    const isCorrect = chosenIndex === qObj.answer;
+
+    // Lưu lịch sử câu trả lời
+    attemptHistory.push({
+        question: qObj.q,
+        options: qObj.options,
+        chosenIndex: chosenIndex,
+        correctIndex: qObj.answer,
+        isCorrect: isCorrect,
+        explain: qObj.explain || ""
+    });
+
+    if (isCorrect) {
+        const bonus = Math.max(10, 10 + Math.floor(timeLeft / 2));
+        score += bonus;
+        correctCount++;
+        document.getElementById("q-score").textContent = score;
+        playTone(660, 0.14);
+        setTimeout(() => playTone(880, 0.2), 110);
+        showFeedback(true, `Chính xác! +${bonus} điểm cho ${currentPlayerName} 🎉`, qObj.explain);
+    } else {
+        playTone(220, 0.25, "sawtooth");
+        showFeedback(false, `Chưa chính xác rồi ${currentPlayerName} ơi!`, qObj.explain);
+    }
+}
+
+function handleTimeOut() {
+    const qObj = currentQuestions[currentIndex];
+    const buttons = document.querySelectorAll("#q-options button");
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === qObj.answer) {
+            btn.classList.add("correct");
+        }
+    });
+
+    attemptHistory.push({
+        question: qObj.q,
+        options: qObj.options,
+        chosenIndex: -1, // Hết giờ chưa chọn
+        correctIndex: qObj.answer,
+        isCorrect: false,
+        explain: qObj.explain || ""
+    });
+
+    playTone(200, 0.28, "sawtooth");
+    showFeedback(false, "Hết giờ mất rồi! ⏰", qObj.explain);
+}
+
+function showFeedback(isCorrect, title, explain) {
+    const box = document.getElementById("q-feedback");
+    const titleEl = document.getElementById("feedback-title");
+    const explainEl = document.getElementById("feedback-explain");
+    const nextBtn = document.getElementById("next-btn");
+
+    box.classList.remove("hidden");
+    if (isCorrect) {
+        box.className = "rounded-2xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        titleEl.className = "font-extrabold text-base text-emerald-800";
+    } else {
+        box.className = "rounded-2xl p-4 sm:p-5 border border-rose-200 bg-rose-50/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        titleEl.className = "font-extrabold text-base text-rose-800";
+    }
+
+    titleEl.textContent = title;
+    explainEl.textContent = explain || "";
+    nextBtn.innerHTML = currentIndex === currentQuestions.length - 1
+        ? 'Xem kết quả &amp; Đáp án <i class="fa-solid fa-trophy ml-1"></i>'
+        : 'Câu tiếp theo <i class="fa-solid fa-forward ml-1"></i>';
+}
+
+function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < currentQuestions.length) {
+        renderQuestion();
+    } else {
+        showResults();
+    }
+}
+
+function showResults() {
+    clearInterval(timerInterval);
+    document.getElementById("quiz-play-screen").classList.add("hidden");
+    document.getElementById("quiz-result-screen").classList.remove("hidden");
+
+    const total = currentQuestions.length;
+    const wrongCount = total - correctCount;
+    const ratio = total > 0 ? correctCount / total : 0;
+
+    let emoji = "🐬";
+    let title = `Cố gắng lên nhé, ${currentPlayerName}!`;
+    if (ratio >= 0.8) {
+        emoji = "🏆";
+        title = `Siêu sao Đại Dương: ${currentPlayerName}!`;
+    } else if (ratio >= 0.5) {
+        emoji = "🌟";
+        title = `Làm tốt lắm, ${currentPlayerName}!`;
+    }
+
+    document.getElementById("result-emoji").textContent = emoji;
+    document.getElementById("result-player-name").textContent = currentPlayerName;
+    document.getElementById("review-student-name").textContent = currentPlayerName;
+    document.getElementById("result-title").textContent = title;
+    document.getElementById("result-subtitle").textContent =
+        `Em đã hoàn thành vùng ${quizBank[currentTopic].title} với ${correctCount}/${total} câu trả lời đúng.`;
+    document.getElementById("res-points").textContent = `${score} điểm`;
+    document.getElementById("res-correct").textContent = `${correctCount}/${total}`;
+    document.getElementById("res-wrong").textContent = `${wrongCount}/${total}`;
+
+    const storageKey = currentTopic === "history" ? "ddtt_best_history" : "ddtt_best_science";
+    const prevBest = Number(localStorage.getItem(storageKey) || 0);
+    if (score > prevBest) {
+        localStorage.setItem(storageKey, score);
+        loadBestScores();
+    }
+
+    renderReviewList("all");
+}
+
+function filterReview(mode) {
+    const btnAll = document.getElementById("filter-all");
+    const btnCor = document.getElementById("filter-correct");
+    const btnWrg = document.getElementById("filter-wrong");
+
+    btnAll.className = mode === "all"
+        ? "px-3 py-1.5 rounded-xl bg-indigo-900 text-white cursor-pointer"
+        : "px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+    btnCor.className = mode === "correct"
+        ? "px-3 py-1.5 rounded-xl bg-emerald-600 text-white cursor-pointer"
+        : "px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 hover:bg-emerald-200 cursor-pointer";
+    btnWrg.className = mode === "wrong"
+        ? "px-3 py-1.5 rounded-xl bg-rose-600 text-white cursor-pointer"
+        : "px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 hover:bg-rose-200 cursor-pointer";
+
+    renderReviewList(mode);
+}
+
+function renderReviewList(filterMode) {
+    const listWrap = document.getElementById("review-list");
+    listWrap.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    const filtered = attemptHistory
+        .map((item, idx) => ({ ...item, order: idx + 1 }))
+        .filter(item => {
+            if (filterMode === "correct") return item.isCorrect;
+            if (filterMode === "wrong") return !item.isCorrect;
+            return true;
+        });
+
+    if (filtered.length === 0) {
+        listWrap.innerHTML = `
+            <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-600">
+                Không có câu hỏi nào trong mục lọc này.
+            </div>
+        `;
+        return;
+    }
+
+    filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = item.isCorrect
+            ? "rounded-2xl p-4 sm:p-5 bg-emerald-50/50 border-2 border-emerald-200 space-y-2.5"
+            : "rounded-2xl p-4 sm:p-5 bg-rose-50/50 border-2 border-rose-200 space-y-2.5";
+
+        const chosenText = item.chosenIndex >= 0
+            ? `${letters[item.chosenIndex]}. ${escapeHTML(item.options[item.chosenIndex])}`
+            : "Hết thời gian (Chưa chọn đáp án)";
+
+        const correctText = `${letters[item.correctIndex]}. ${escapeHTML(item.options[item.correctIndex])}`;
+
+        card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-950">
+                    Câu ${item.order}
+                </span>
+                ${item.isCorrect
+                    ? '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white">✅ ĐÚNG</span>'
+                    : '<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-600 text-white">❌ SAI</span>'
+                }
+            </div>
+            <div class="font-bold text-sm sm:text-base text-indigo-950">${escapeHTML(item.question)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+                <div class="p-2.5 rounded-xl ${item.isCorrect ? "bg-emerald-100/80 text-emerald-950" : "bg-rose-100/80 text-rose-950"}">
+                    <span class="font-bold">Em đã chọn:</span> ${chosenText}
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-emerald-200 text-emerald-900">
+                    <span class="font-bold">Đáp án đúng:</span> ${correctText}
+                </div>
+            </div>
+            ${item.explain ? `<div class="text-xs text-slate-600 pt-0.5"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> ${escapeHTML(item.explain)}</div>` : ""}
+        `;
+        listWrap.appendChild(card);
+    });
+}
+
+function backToMenu() {
+    clearInterval(timerInterval);
+    document.getElementById("quiz-play-screen").classList.add("hidden");
+    document.getElementById("quiz-result-screen").classList.add("hidden");
+    document.getElementById("quiz-start-screen").classList.remove("hidden");
+}
+
+/* =========================================================
+   PHẦN QUẢN LÝ & NHẬP CÂU HỎI DÀNH CHO GIÁO VIÊN
+========================================================= */
+function switchManagerTopic(topicKey) {
+    managerTopic = topicKey;
+    cancelEditQuestion();
+
+    const tabSci = document.getElementById("tab-mgr-science");
+    const tabHist = document.getElementById("tab-mgr-history");
+    const label = document.getElementById("form-topic-label");
+
+    if (topicKey === "science") {
+        tabSci.className = "px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 text-white shadow-sm cursor-pointer transition";
+        tabHist.className = "px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 cursor-pointer transition";
+        label.textContent = "Khoa học";
+        label.className = "text-emerald-700";
+    } else {
+        tabHist.className = "px-4 py-2.5 rounded-xl text-sm font-bold bg-amber-500 text-white shadow-sm cursor-pointer transition";
+        tabSci.className = "px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-100 text-emerald-900 hover:bg-emerald-200 cursor-pointer transition";
+        label.textContent = "Lịch sử & Địa lí";
+        label.className = "text-amber-700";
+    }
+
+    renderManagerList();
+}
+
+function renderManagerList() {
+    const listEl = document.getElementById("manager-question-list");
+    const questions = quizBank[managerTopic].questions;
+    document.getElementById("mgr-list-total").textContent = questions.length;
+    listEl.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    if (questions.length === 0) {
+        listEl.innerHTML = `<div class="p-5 text-center text-sm text-slate-500 bg-slate-50 rounded-2xl">Chưa có câu hỏi nào. Thầy cô hãy nhập câu hỏi ở biểu mẫu phía trên nhé!</div>`;
+        return;
+    }
+
+    questions.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "p-4 rounded-2xl bg-white border border-purple-100 hover:border-purple-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition";
+        row.innerHTML = `
+            <div class="space-y-1 min-w-0">
+                <div class="text-sm font-bold text-indigo-950">
+                    <span class="text-pink-600 mr-1">Câu ${index + 1}:</span> ${escapeHTML(item.q)}
+                </div>
+                <div class="text-xs text-slate-600 flex flex-wrap gap-x-3 gap-y-1">
+                    ${item.options.map((op, i) => `
+                        <span class="${i === item.answer ? "font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md" : ""}">
+                            ${letters[i]}. ${escapeHTML(op)}
+                        </span>
+                    `).join("")}
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="editTeacherQuestion(${index})" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold cursor-pointer">
+                    <i class="fa-solid fa-pen"></i> Sửa
+                </button>
+                <button type="button" onclick="deleteTeacherQuestion(${index})" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
+                    <i class="fa-solid fa-trash"></i> Xóa
+                </button>
+            </div>
+        `;
+        listEl.appendChild(row);
+    });
+}
+
+function saveTeacherQuestion(event) {
+    event.preventDefault();
+    const qText = document.getElementById("input-q-text").value.trim();
+    const opt0 = document.getElementById("input-opt-0").value.trim();
+    const opt1 = document.getElementById("input-opt-1").value.trim();
+    const opt2 = document.getElementById("input-opt-2").value.trim();
+    const opt3 = document.getElementById("input-opt-3").value.trim();
+    const correctIdx = Number(document.getElementById("input-correct").value);
+    const explainText = document.getElementById("input-explain").value.trim();
+    const editIdx = Number(document.getElementById("edit-index").value);
+
+    if (!qText || !opt0 || !opt1 || !opt2 || !opt3) return;
+
+    const newEntry = {
+        q: qText,
+        options: [opt0, opt1, opt2, opt3],
+        answer: correctIdx,
+        explain: explainText
+    };
+
+    if (editIdx >= 0) {
+        quizBank[managerTopic].questions[editIdx] = newEntry;
+    } else {
+        quizBank[managerTopic].questions.unshift(newEntry);
+    }
+
+    saveQuizBank();
+    cancelEditQuestion();
+    renderManagerList();
+}
+
+function editTeacherQuestion(index) {
+    const item = quizBank[managerTopic].questions[index];
+    if (!item) return;
+
+    document.getElementById("edit-index").value = index;
+    document.getElementById("input-q-text").value = item.q;
+    document.getElementById("input-opt-0").value = item.options[0] || "";
+    document.getElementById("input-opt-1").value = item.options[1] || "";
+    document.getElementById("input-opt-2").value = item.options[2] || "";
+    document.getElementById("input-opt-3").value = item.options[3] || "";
+    document.getElementById("input-correct").value = String(item.answer);
+    document.getElementById("input-explain").value = item.explain || "";
+
+    document.getElementById("form-heading").innerHTML = `✏️ Đang sửa Câu ${index + 1} (<span class="text-pink-600">${quizBank[managerTopic].shortTitle}</span>)`;
+    document.getElementById("submit-question-btn").innerHTML = '<i class="fa-solid fa-check"></i> <span>Cập nhật câu hỏi</span>';
+    document.getElementById("cancel-edit-btn").classList.remove("hidden");
+
+    document.getElementById("question-form").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function cancelEditQuestion() {
+    document.getElementById("question-form").reset();
+    document.getElementById("edit-index").value = "-1";
+    const topicName = managerTopic === "science" ? "Khoa học" : "Lịch sử & Địa lí";
+    const colorClass = managerTopic === "science" ? "text-emerald-700" : "text-amber-700";
+    document.getElementById("form-heading").innerHTML = `➕ Thêm câu hỏi mới vào môn <span id="form-topic-label" class="${colorClass}">${topicName}</span>`;
+    document.getElementById("submit-question-btn").innerHTML = '<i class="fa-solid fa-plus"></i> <span>Lưu câu hỏi</span>';
+    document.getElementById("cancel-edit-btn").classList.add("hidden");
+}
+
+function deleteTeacherQuestion(index) {
+    if (!confirm(`Thầy cô có chắc muốn xóa Câu ${index + 1} này không?`)) return;
+    quizBank[managerTopic].questions.splice(index, 1);
+    saveQuizBank();
+    cancelEditQuestion();
+    renderManagerList();
+}
+
+function resetDefaultQuestions() {
+    if (!confirm("Khôi phục lại toàn bộ bộ câu hỏi mặc định ban đầu cho cả 2 môn?")) return;
+    quizBank = JSON.parse(JSON.stringify(DEFAULT_QUIZ_DATA));
+    saveQuizBank();
+    cancelEditQuestion();
+    renderManagerList();
+}
+
+function exportQuestionsJSON() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(quizBank, null, 2));
+    const a = document.createElement("a");
+    a.setAttribute("href", dataStr);
+    a.setAttribute("download", "bo-cau-hoi-dai-duong-tri-thuc.json");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+}
+
+function escapeHTML(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+// Khởi tạo khi mở trang
+loadBestScores();
+updateAllCounters();
+renderManagerList();
+</script>
 
 </body>
 </html>
